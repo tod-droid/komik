@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QUIZNOVA - Kuis Kelas 10 SMK</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="box">
+<div id="ms">
+<h1>🎓 QUIZNOVA</h1>
+<h2>Latihan Ujian Kelas 10 SMK</h2>
+<p style="margin-bottom:15px;color:#6c757d">Pilih Mata Pelajaran:</p>
+<button class="btn" onclick="start('ipas')">🔬 IPAS</button>
+<button class="btn" onclick="start('bindo')">📖 B. Indonesia</button>
+<button class="btn" onclick="start('mtk')">🔢 Matematika</button>
+<button class="btn" onclick="start('bing')">🌍 B. Inggris</button>
+<button class="btn" onclick="start('info')">💻 Informatika</button>
+<div class="hs" id="hsd">🏆 Total Skor Tertinggi: 0</div>
+</div>
+<div id="qs" class="hid">
+<div class="qh">
+<span id="qc">Soal 1/15</span>
+<span class="timer" id="tm">⏱️ 30</span>
+</div>
+<div class="pb"><div class="pf" id="pf" style="width:0%"></div></div>
+<h3 id="st" style="margin-bottom:12px;color:var(--p)"></h3>
+<div id="hc"></div>
+<div class="qb" id="qt">Pertanyaan...</div>
+<div id="oc"></div>
+<div class="ar">
+<button class="btn btn-w" onclick="hint()">💡 Petunjuk</button>
+<button class="btn" id="nb" onclick="next()" disabled>Selanjutnya ➡️</button>
+</div>
+</div>
+<div id="rs" class="hid">
+<h1>📊 Hasil Kuis</h1>
+<div class="sd" id="fs">0</div>
+<p id="rm" style="font-size:1rem;margin-bottom:10px"></p>
+<div class="sr">
+<div class="sb"><div class="n" id="cc">0</div><div class="l">✅ Benar</div></div>
+<div class="sb"><div class="n" id="wc">0</div><div class="l">❌ Salah</div></div>
+<div class="sb"><div class="n" id="ps">0%</div><div class="l">📈 Persen</div></div>
+</div>
+<div id="nr" class="hid hs">🎉 Rekor Baru!</div>
+<button class="btn btn-o" onclick="disc()">📝 Pembahasan</button>
+<button class="btn" onclick="menu()">🏠 Menu</button>
+</div>
+</div>
+<div class="mo" id="rv">
+<div class="md">
+<h2 style="color:var(--p);margin-bottom:12px">📝 Pembahasan</h2>
+<div id="rc"></div>
+<button class="btn" onclick="closeM()" style="margin-top:12px">Tutup</button>
+</div>
+</div>
+<script>
+const Q={
+ipas:[
+{q:"Apa yang dimaksud dengan ekosistem?",o:["Hubungan makhluk hidup dengan lingkungan","Kumpulan makhluk hidup saja","Lingkungan fisik saja","Kumpulan batuan"],a:0,h:"Komponen biotik + abiotik",e:"Ekosistem = hubungan timbal balik makhluk hidup dengan lingkungannya."},
+{q:"Proses perubahan energi cahaya menjadi energi kimia pada tumbuhan?",o:["Respirasi","Fotosintesis","Transpirasi","Adaptasi"],a:1,h:"Terjadi di kloroplas",e:"Fotosintesis = pembuatan makanan oleh tumbuhan dengan cahaya matahari."},
+{q:"Unit terkecil makhluk hidup?",o:["Jaringan","Organ","Sel","Sistem organ"],a:2,h:"Ditemukan Robert Hooke",e:"Sel = unit struktural & fungsional terkecil makhluk hidup."},
+{q:"Organel penghasil energi (ATP)?",o:["Ribosom","Mitokondria","Lisosom","RE"],a:1,h:"The power house of cell",e:"Mitokondria = tempat respirasi sel penghasil energi."},
+{q:"Gas hasil fotosintesis?",o:["CO₂","Nitrogen","Oksigen","Hidrogen"],a:2,h:"Gas yang kita hirup",e:"O₂ = hasil samping fotosintesis."},
+{q:"Hukum Newton I disebut hukum?",o:["Aksi-reaksi","F=ma","Inersia","Gravitasi"],a:2,h:"Kelembaman",e:"Hukum I Newton = benda mempertahankan keadaan diam/geraknya."},
+{q:"Satuan SI untuk gaya?",o:["Joule","Newton","Watt","Pascal"],a:1,h:"Nama ilmuwan Inggris",e:"Newton (N) = satuan gaya."},
+{q:"Perubahan padat langsung jadi gas?",o:["Mengembun","Menyublim","Menguap","Membeku"],a:1,h:"Contoh: kapur barus",e:"Menyublim = padat → gas tanpa fase cair."},
+{q:"Lapisan atmosfer terdekat dengan bumi?",o:["Stratosfer","Troposfer","Mesosfer","Termosfer"],a:1,h:"Tempat cuaca",e:"Troposfer = lapisan terbawah, tempat peristiwa cuaca."},
+{q:"Organ penyaring darah?",o:["Jantung","Paru-paru","Ginjal","Hati"],a:2,h:"Bentuk seperti kacang",e:"Ginjal = menyaring darah menghasilkan urine."},
+{q:"Enzim ptialin dihasilkan oleh?",o:["Lambung","Kelenjar ludah","Pankreas","Usus"],a:1,h:"Di mulut",e:"Ptialin = enzim amilase di ludah."},
+{q:"Gas penyebab hujan asam?",o:["CO₂","SO₂ & NOx","O₂","N₂"],a:1,h:"Hasil pembakaran fosil",e:"SO₂ & NOx membentuk asam di atmosfer."},
+{q:"Rantai makanan dimulai dari?",o:["Konsumen","Produsen","Pengurai","Karnivora"],a:1,h:"Organisme autotrof",e:"Rantai makanan dimulai dari produsen (tumbuhan)."},
+{q:"Gelombang yang butuh medium?",o:["Elektromagnetik","Mekanik","Transversal","Longitudinal"],a:1,h:"Contoh: bunyi",e:"Gelombang mekanik butuh medium untuk merambat."},
+{q:"Planet terbesar di tata surya?",o:["Saturnus","Jupiter","Neptunus","Uranus"],a:1,h:"Planet ke-5 dari matahari",e:"Jupiter = planet terbesar."}
+],
+bindo:[
+{q:"Gagasan utama paragraf disebut?",o:["Tema","Ide pokok","Alur","Amanat"],a:1,h:"Inti paragraf",e:"Ide pokok = gagasan utama paragraf."},
+{q:"Kata baku 'nasehat'?",o:["Nasehat","Nasihat","Nasihhat","Nasehad"],a:1,h:"Sesuai KBBI",e:"Baku: 'nasihat'."},
+{q:"Kalimat ajakan disebut?",o:["Interogatif","Imperatif","Persuasif","Deklaratif"],a:2,h:"Membujuk",e:"Persuasif = kalimat ajakan/bujukan."},
+{q:"Majas 'Ia bagaikan bintang' termasuk?",o:["Personifikasi","Metafora","Simile","Hiperbola"],a:2,h:"Ada kata 'bagaikan'",e:"Simile = perbandingan dengan kata 'bagaikan/seperti'."},
+{q:"Cerita pendek disebut?",o:["Novel","Cerpen","Puisi","Drama"],a:1,h:"Singkat & padat",e:"Cerpen = cerita pendek fokus satu peristiwa."},
+{q:"Yang BUKAN unsur intrinsik?",o:["Tema","Alur","Biografi pengarang","Tokoh"],a:2,h:"Unsur dari luar",e:"Biografi pengarang = unsur ekstrinsik."},
+{q:"Pantun berisi nasihat disebut?",o:["Jenaka","Nasihat","Teka-teki","Kiasan"],a:1,h:"Ada ajaran moral",e:"Pantun nasihat = berisi pesan moral."},
+{q:"Struktur teks eksposisi?",o:["Orientasi-Komplikasi-Resolusi","Tesis-Argumentasi-Penegasan","Abstrak-Orientasi-Krisis","Tema-Alur-Tokoh"],a:1,h:"Teks pendapat",e:"Eksposisi: Tesis → Argumentasi → Penegasan ulang."},
+{q:"'Berlari' termasuk kata?",o:["Benda","Kerja","Sifat","Keterangan"],a:1,h:"Aktivitas",e:"'Berlari' = kata kerja (verba)."},
+{q:"Penulisan judul yang benar?",o:["aku Ingin Pergi","Aku Ingin Pergi","Aku ingin pergi","AKU INGIN PERGI"],a:1,h:"Kapital di awal kata",e:"Judul: kapital di awal setiap kata (kecuali kata tugas)."},
+{q:"Teks menghibur pembaca?",o:["Eksposisi","Narasi","Deskripsi","Eksplanasi"],a:1,h:"Berupa cerita",e:"Narasi = teks cerita untuk menghibur."},
+{q:"Majas melebih-lebihkan?",o:["Litotes","Hiperbola","Ironi","Metafora"],a:1,h:"Berlebihan",e:"Hiperbola = majas berlebihan."},
+{q:"'Buku itu menarik' termasuk kalimat?",o:["Perintah","Tanya","Berita","Seru"],a:2,h:"Memberitakan",e:"Deklaratif = kalimat berita."},
+{q:"'Membaca' imbuhan?",o:["me- + baca","mem- + baca","men- + baca","meng- + baca"],a:0,h:"Huruf 'b' luluh",e:"me- + baca = membaca (b luluh jadi m)."},
+{q:"Teks menggambarkan objek rinci?",o:["Narasi","Eksposisi","Deskripsi","Argumentasi"],a:2,h:"Menggambarkan",e:"Deskripsi = teks gambaran rinci objek."}
+],
+mtk:[
+{q:"15 + 25 × 2 = ?",o:["80","65","50","40"],a:1,h:"Kali dulu baru tambah",e:"25×2=50, 15+50=65."},
+{q:"3x + 5x = ?",o:["8x","15x","8x²","15x²"],a:0,h:"Koefisien dijumlah",e:"3x+5x = 8x."},
+{q:"2³ = ?",o:["6","8","9","16"],a:1,h:"2×2×2",e:"2³ = 8."},
+{q:"x + 5 = 12, maka x = ?",o:["5","6","7","8"],a:2,h:"Kurangi 5",e:"x = 12-5 = 7."},
+{q:"Luas persegi sisi 7 cm?",o:["14","28","49","56"],a:2,h:"L = s²",e:"L = 7² = 49 cm²."},
+{q:"Keliling lingkaran r=7 (π=22/7)?",o:["22","44","88","154"],a:1,h:"K = 2πr",e:"K = 2×(22/7)×7 = 44 cm."},
+{q:"2(x + 3) = ?",o:["2x+3","2x+6","x+6","2x+5"],a:1,h:"Distributif",e:"2(x+3) = 2x+6."},
+{q:"√144 = ?",o:["10","11","12","14"],a:2,h:"12×12 = ?",e:"√144 = 12."},
+{q:"Garis melalui (0,3) gradien 2?",o:["y=2x+3","y=3x+2","y=2x-3","y=-2x+3"],a:0,h:"y = mx + c",e:"y = 2x + 3."},
+{q:"3x - 7 = 8, x = ?",o:["3","4","5","6"],a:2,h:"3x = 15",e:"3x = 15, x = 5."},
+{q:"(-3) × (-4) = ?",o:["-12","12","-7","7"],a:1,h:"Neg × Neg = Pos",e:"(-3)×(-4) = 12."},
+{q:"Volume balok 5×3×4 cm?",o:["12","30","60","120"],a:2,h:"V = p×l×t",e:"V = 5×3×4 = 60 cm³."},
+{q:"5! = ?",o:["20","60","120","720"],a:2,h:"5×4×3×2×1",e:"5! = 120."},
+{q:"x² × x³ = ?",o:["x⁵","x⁶","x⁸","x⁻¹"],a:0,h:"Pangkat dijumlah",e:"x²×x³ = x⁵."},
+{q:"f(x)=2x+1, f(3) = ?",o:["5","6","7","8"],a:2,h:"Substitusi x=3",e:"f(3) = 2(3)+1 = 7."}
+],
+bing:[
+{q:"Past tense 'go'?",o:["Goes","Going","Went","Gone"],a:2,h:"Irregular verb",e:"Go → went (V2)."},
+{q:"She ___ to school every day.",o:["go","goes","going","gone"],a:1,h:"She + simple present",e:"She + goes."},
+{q:"Sinonim 'happy'?",o:["Sad","Angry","Joyful","Tired"],a:2,h:"Persamaan makna",e:"Happy = joyful."},
+{q:"I ___ a book when you called.",o:["read","was reading","am reading","have read"],a:1,h:"Past continuous",e:"Was reading = aksi berlangsung saat dipanggil."},
+{q:"Plural 'child'?",o:["Childs","Children","Childrens","Childes"],a:1,h:"Irregular",e:"Child → children."},
+{q:"Kalimat benar?",o:["He don't like","He doesn't likes","He doesn't like","He not like"],a:2,h:"He + doesn't + V1",e:"He doesn't like coffee."},
+{q:"Antonim 'big'?",o:["Large","Huge","Small","Tall"],a:2,h:"Lawan kata",e:"Big ↔ small."},
+{q:"I lived here ___ 2010.",o:["for","since","from","at"],a:1,h:"Titik waktu spesifik",e:"Since + titik waktu (2010)."},
+{q:"Comparative 'good'?",o:["Gooder","More good","Better","Best"],a:2,h:"Irregular",e:"Good → better → best."},
+{q:"They ___ football yesterday.",o:["play","plays","played","playing"],a:2,h:"Yesterday = past",e:"Played = V2."},
+{q:"'Beautiful' termasuk?",o:["Noun","Verb","Adjective","Adverb"],a:2,h:"Menerangkan noun",e:"Beautiful = adjective."},
+{q:"If it rains, I ___ stay home.",o:["will","would","am","was"],a:0,h:"Conditional type 1",e:"If + present, will + V1."},
+{q:"She is ___ intelligent student.",o:["more","most","the most","much"],a:2,h:"Superlative",e:"The most + long adjective."},
+{q:"We ___ to Bali last year.",o:["go","goes","went","going"],a:2,h:"Last year = past",e:"Went = V2 of go."},
+{q:"Passive 'She writes a letter'?",o:["A letter is written by her","A letter was written","A letter is wrote","A letter written"],a:0,h:"Simple present passive",e:"Is + V3 (written)."}
+],
+info:[
+{q:"Otak komputer?",o:["RAM","Harddisk","CPU","Monitor"],a:2,h:"Central Processing Unit",e:"CPU = otak komputer."},
+{q:"Ekstensi file Word?",o:[".xlsx",".docx",".pptx",".pdf"],a:1,h:"Microsoft Word",e:".docx = file Word."},
+{q:"Bahasa web development populer?",o:["Python","JavaScript","C++","Java"],a:1,h:"Jalan di browser",e:"JavaScript = bahasa utama web."},
+{q:"1 byte = ? bit",o:["4","8","16","32"],a:1,h:"8 satuan terkecil",e:"1 byte = 8 bit."},
+{q:"Basis sistem biner?",o:["2","8","10","16"],a:0,h:"Hanya 0 & 1",e:"Biner = basis 2."},
+{q:"Algoritma adalah?",o:["Hardware","Langkah penyelesaian masalah","Bahasa pemrograman","OS"],a:1,h:"Urutan logis",e:"Algoritma = langkah sistematis menyelesaikan masalah."},
+{q:"Flowchart untuk?",o:["Simpan data","Gambarkan algoritma","Install program","Perbaiki hardware"],a:1,h:"Diagram alir",e:"Flowchart = diagram algoritma."},
+{q:"Persegi panjang di flowchart?",o:["Start/End","Proses","Input/Output","Keputusan"],a:1,h:"Processing",e:"Persegi panjang = proses."},
+{q:"OS open source?",o:["Windows","macOS","Linux","iOS"],a:2,h:"Bebas dimodifikasi",e:"Linux = open source."},
+{q:"HTML singkatan?",o:["HyperText Markup Language","High Text Machine","Hyper Tool Multi","Home Tool Markup"],a:0,h:"Bahasa markup web",e:"HTML = HyperText Markup Language."},
+{q:"CSS untuk?",o:["Logika program","Tampilan web","Database","Jaringan"],a:1,h:"Styling",e:"CSS = mengatur tampilan web."},
+{q:"IPv4 berapa bit?",o:["16","32","64","128"],a:1,h:"4 oktet",e:"IPv4 = 32 bit."},
+{q:"Protokol kirim email?",o:["HTTP","FTP","SMTP","TCP"],a:2,h:"Simple Mail Transfer",e:"SMTP = protokol email."},
+{q:"Struktur data FIFO?",o:["Stack","Queue","Tree","Graph"],a:1,h:"First In First Out",e:"Queue = FIFO."},
+{q:"Struktur data LIFO?",o:["Stack","Queue","Array","Linked List"],a:0,h:"Last In First Out",e:"Stack = LIFO."}
+]
+};
+let S='',I=0,sc=0,sel=null,ti=null,tl=30,UA=[],SQ=[],hu=false,qa=false;
+const AC=new(window.AudioContext||window.webkitAudioContext)();
+function snd(t){try{const o=AC.createOscillator(),g=AC.createGain();o.connect(g);g.connect(AC.destination);if(t==='c'){o.frequency.value=800;g.gain.setValueAtTime(.3,AC.currentTime);g.gain.exponentialRampToValueAtTime(.01,AC.currentTime+.3);o.start();o.stop(AC.currentTime+.3)}else if(t==='w'){o.frequency.value=200;g.gain.setValueAtTime(.3,AC.currentTime);g.gain.exponentialRampToValueAtTime(.01,AC.currentTime+.4);o.start();o.stop(AC.currentTime+.4)}else if(t==='t'){o.frequency.value=1000;g.gain.setValueAtTime(.1,AC.currentTime);g.gain.exponentialRampToValueAtTime(.01,AC.currentTime+.05);o.start();o.stop(AC.currentTime+.05)}}catch(e){}}
+function shuf(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+function gHS(s){return parseInt(localStorage.getItem('qn_'+s)||'0')}
+function sHS(s,v){localStorage.setItem('qn_'+s,v)}
+function uHS(){const t=Object.keys(Q).reduce((s,k)=>s+gHS(k),0);document.getElementById('hsd').innerText='🏆 Total Skor Tertinggi: '+t}
+function conf(){const c=['#f72585','#4361ee','#06d6a0','#ffd166','#b5179e'];for(let i=0;i<60;i++){const d=document.createElement('div');d.className='cf';d.style.left=Math.random()*100+'vw';d.style.top='-10px';d.style.background=c[Math.floor(Math.random()*c.length)];d.style.animationDelay=Math.random()*2+'s';d.style.animationDuration=(2+Math.random()*2)+'s';if(Math.random()>.5)d.style.borderRadius='50%';document.body.appendChild(d);setTimeout(()=>d.remove(),5000)}}
+const SN={ipas:'🔬 IPAS',bindo:'📖 B. Indonesia',mtk:'🔢 Matematika',bing:'🌍 B. Inggris',info:'💻 Informatika'};
+function start(s){S=s;I=0;sc=0;UA=[];SQ=shuf(Q[s]);document.getElementById('st').innerText=SN[s];document.getElementById('ms').classList.add('hid');document.getElementById('qs').classList.remove('hid');document.getElementById('rs').classList.add('hid');load()}
+function load(){if(I>=SQ.length){result();return}const q=SQ[I];document.getElementById('qc').innerText=`Soal ${I+1}/${SQ.length}`;document.getElementById('qt').innerText=q.q;document.getElementById('pf').style.width=(I/SQ.length*100)+'%';document.getElementById('hc').innerHTML='';document.getElementById('nb').disabled=true;sel=null;hu=false;qa=false;const oc=document.getElementById('oc');oc.innerHTML='';q.o.forEach((x,i)=>{const b=document.createElement('button');b.className='btn ob';b.innerText=x;b.onclick=()=>pick(i,b);oc.appendChild(b)});timer()}
+function timer(){clearInterval(ti);tl=300;const t=document.getElementById('tm');t.innerText='⏱️ 300';t.classList.remove('warn');ti=setInterval(()=>{tl--;t.innerText='⏱️ '+tl;if(tl<=10){t.classList.add('warn');if(tl<=5)snd('t')}if(tl<=0){clearInterval(ti);auto()}},1000)}
+function auto(){if(!qa){qa=true;const q=SQ[I];document.querySelectorAll('.ob').forEach((b,i)=>{b.disabled=true;if(i===q.a)b.classList.add('ok')});UA.push({q,ua:-1,c:false});snd('w');document.getElementById('nb').disabled=false}}
+function pick(i,b){if(qa)return;qa=true;clearInterval(ti);sel=i;const q=SQ[I];document.querySelectorAll('.ob').forEach(x=>x.disabled=true);if(i===q.a){b.classList.add('ok');sc+=10;snd('c');UA.push({q,ua:i,c:true})}else{b.classList.add('no');document.querySelectorAll('.ob')[q.a].classList.add('ok');snd('w');UA.push({q,ua:i,c:false})}document.getElementById('nb').disabled=false}
+function hint(){if(qa||hu)return;hu=true;const q=SQ[I];document.getElementById('hc').innerHTML=`<div class="hb">💡 <b>Petunjuk:</b> ${q.h}</div>`}
+function next(){if(!qa){alert('Pilih jawaban dulu!');return}I++;load()}
+function result(){clearInterval(ti);document.getElementById('qs').classList.add('hid');document.getElementById('rs').classList.remove('hid');const mx=SQ.length*10,cc=UA.filter(a=>a.c).length,wc=UA.length-cc,p=Math.round(sc/mx*100);document.getElementById('fs').innerText=sc;document.getElementById('cc').innerText=cc;document.getElementById('wc').innerText=wc;document.getElementById('ps').innerText=p+'%';let m='';if(p===100){m='🎉 SEMPURNA!';conf()}else if(p>=80){m='🌟 Hebat!';conf()}else if(p>=70)m='👍 Bagus!';else if(p>=50)m='💪 Lumayan!';else m='📚 Semangat!';document.getElementById('rm').innerText=m;const ph=gHS(S),nr=document.getElementById('nr');if(sc>ph){sHS(S,sc);nr.classList.remove('hid')}else nr.classList.add('hid');uHS()}
+function disc(){const rc=document.getElementById('rc');rc.innerHTML='';UA.forEach((a,i)=>{const q=a.q,d=document.createElement('div');d.className='ri '+(a.c?'cr':'wr');const ut=a.ua===-1?'Tidak dijawab':q.o[a.ua];d.innerHTML=`<div class="qt">${i+1}. ${q.q}</div><div class="ai">📌 Jawabanmu: <b>${ut}</b></div><div class="ai" style="color:var(--ok)">✅ Benar: <b>${q.o[q.a]}</b></div><div class="ex">💡 ${q.e}</div>`;rc.appendChild(d)});document.getElementById('rv').classList.add('ac')}
+function closeM(){document.getElementById('rv').classList.remove('ac')}
+function menu(){document.getElementById('rs').classList.add('hid');document.getElementById('ms').classList.remove('hid');uHS()}
+uHS();
+</script>
+</body>
+</html>
