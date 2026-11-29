@@ -1,2 +1,0 @@
-# komik
-komik
